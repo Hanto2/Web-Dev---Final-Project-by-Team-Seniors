@@ -1,8 +1,8 @@
-# Web-Dev - Final-Project-by-Team-Seniors
+# Web Development I - Final Project
 Just a simple static website as a final project for our Web Development I class.
 
 
 # [+] IMPORTANT [+]
-## index.html and style.css is still being developed.
+## index.html is done, but might add more.
 ## Also... 
 ## MY TEAM MEMBERS, PLEASE DO YOUR PARTS.
