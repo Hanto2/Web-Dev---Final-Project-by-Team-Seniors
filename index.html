@@ -12,7 +12,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="style.css">
 
 </head>
@@ -26,11 +26,11 @@
 
         <div class="container nav-container">
             
-            <a href="index.html" class="logo">PHISH <span>AWARE</span></a>
+            <a href="index.html" class="logo">PHISH<span>AWARE</span></a>
 
             <nav class="main-nav" aria-label="Main Navigation">
 
-                <a href="index.html" class="active">What is Phishing?</a>
+                <a href="index.html" class="active">Home</a>
                 <a href="types.html">Types of Phishing</a>
                 <a href="resources.html">Resources</a>
                 <a href="about.html">About</a>
@@ -44,6 +44,9 @@
      ========================= -->
     <main>
         <section class="hero">
+            <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="images/hero-poster.png" aria-hidden="true">
+                <source src="videos/hero-bg.mp4">
+            </video>
             <div class="container hero-grid">
                 <div class="hero-content">
                     <span class="live-badge"><span class="pulse-dot" aria-hidden="true">
@@ -55,13 +58,15 @@
                         fake delivery notifications, and other phishing attacks work, 
                         so you can avoid and catch them before you tap.</p>
 
+                    <p class="hero-challenge"> Could you spot the scam in 5 seconds?</p>
+
                     <div class="hero-actions">
 
-                        <a href="#rules" class="btn btn-primary">See the warning signs</a>
+                        <a href="#anatomy" class="btn btn-primary">See the warning signs</a>
                         <a href="resources.html" class="btn btn-secondary">Learn more</a>
-
+                    
+                    </div>
                 </div>
-            </div>
 
                 <!-- ========================
                         FAKE MESSAGE 
@@ -77,28 +82,97 @@
                         </div>
 
                         <p class="message-body">Your package is delayed 
-                            and requires additional information.</p>
+                            and requires additional information. Please click here for further information.</p>
 
-                            <span class="fake-link">dhl-parcel-tracking-verify.info/track</span></p>
+                            <span class="fake-link" title="Real Destination: a scam server, not dhl.com">dhl-parcel-tracking-verify.info/track</span>
 
-                        <ul class="flag-list">
-                            <li> Look-alike domain</li>
-                            <li>Urgent language</li>
-                            <li>Link doesn't match sender</li>
-                        </ul>
+
                     
                     </div>
                 </div>
             </div>
         </section>
+
+
+        <!-- =========================
+                Phishing Statistics
+             ========================= -->
+        
+
+        <section class="stats" aria-label="Phishing Statistics">
+            <div class="container stats-grid">
+                <div class="stat-item reveal">
+                    <span class="stats-label">PHISHING ORIGIN</span>
+                    <div class="stats-number">91%</div>
+                    <p>FORTRA reported that cyberattacks are reported to start with a phishing email. (2026, February 4)</p>
+                </div>
+
+                <div class="stat-item reveal">
+                    <span class="stats-label">FINANCIAL IMPACT</span>
+                    <div class="stats-number">$4.99M</div>
+                    <p>average cost of a phishing-related data breach according to IBM's 2026 report.</p>
+                </div>
+
+                <div class="stat-item reveal">
+                    <span class="stats-label">DAILY EMAIL VOLUME</span>
+                    <div class="stats-number">3.4B</div>
+                    <p> phishing emails sent every single day</p>
+                </div>
+            </div>
+            <p class="stats-source container">Sources: 
+                <a class="source-link" href="https://www.ibm.com/reports/data-breach">IBM. </a>
+                <a class="source-link" href="https://www.fortra.com/blog/91-cyber-attacks-start-phishing-email-heres-how-protect-against-phishing">FORTRA.</a>
+                <a class="source-link" href="https://app.stationx.net/articles/phishing-statistics">STATION X.</a></p>
+        </section>
+
+
+    <!-- =========================
+                INTRODUCTION
+         ========================= -->
+
+        <section class="intro">
+
+            <div class="container intro-content reveal">
+
+                <div>
+
+                    <p class="section-label">
+
+                        // WHAT IS PHISHING? \\
+
+                    </p>
+
+                    <h2> Don't let a fake message make the decision for you.</h2>
+                    
+                </div>
+
+                <div>
+                    <p>
+                        Phishing is a social engineering
+                        technique where attackers pretend
+                        to be a trusted person or organization
+                        to trick people into revealing
+                        information or taking an unsafe action.   
+                    </p>
+
+                    <a href="types.html" class="intro-link">Explore phishing types →</a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
         <!-- =========================
                   WARNING SIGNS
              ========================= -->
 
-        <section class="facts">
+
+        <section class="facts" id="rules">
             <div class="container facts-grid">
 
-                <article class="fact">
+                <article class="fact reveal">
 
                     <div class="fact-number">01</div>
 
@@ -112,28 +186,23 @@
 
                 </article>
 
-            </div>
+                <article class="fact reveal">
 
-                <div class="fact">
+                    <div class="fact-number">02</div>
 
-                <div class="fact-number">
-                    02
-                </div>
+                        <h3>Links rarely match</h3>
 
-                    <h3>Links rarely match</h3>
+                        <p>
+                            Scammers often use links that don't match the sender or the context of the message. 
+                            Always check the URL before clicking on any link.
+                        </p>
 
-                    <p>
-                        Scammers often use links that don't match the sender or the context of the message. 
-                        Always check the URL before clicking on any link.
-                    </p>
+                    
+                </article>
 
-                </div>
+                <article class="fact reveal">
 
-                <div class="fact">
-
-                    <div class="fact-number">
-                        03
-                    </div>
+                    <div class="fact-number">03</div>
 
                     <h3>Go direct when unsure</h3>
 
@@ -142,71 +211,81 @@
                         instead of clicking on links in messages.
                     </p>
 
-                </div>
+                </article>
 
             </div>
 
         </section>
-        <!-- =========================
-                   INTRODUCTION
-             ========================= -->
 
-            <section class="intro">
+<!-- =====================
+            Anatomy
+     ===================== -->
 
-                <div class="container intro-content">
-
-                    <div>
-
-                        <p class="section-label">
-
-                            WHAT IS PHISHING?
-
-                        </p>
-
-                        <h2> Don't let a fake message make the decision for you.</h2>
-                        
-                    </div>
-
-                    <div>
-                        <p>
-                            Phishing is a social engineering
-                            technique where attackers pretend
-                            to be a trusted person or organization
-                            to trick people into revealing
-                            information or taking an unsafe action.   
-                        </p>
-
-                        <a href="types.html" class="text-link"> Explore phishing types →</a>
-
-                    </div>
-
+        <section class="anatomy" id="anatomy">
+            <div class="container">
+                <div class="anatomy-heading reveal">
+                    <p class="section-label">// ANATOMY OF A PHISH \\</p>
+                    <h2>Five Red Flags Hiding In One Email</h2>
                 </div>
 
-            </section>
-        
+                <div class="anatomy-grid">
+                    <div class="email-card reveal">
+                        <div class="email-row">
+                            <span class="marker" aria-hidden="true">1</span>
+                            <span class="email-label">From:</span>
+                            <span class="danger-text">support@paypa1-security.com</span>
+                        </div>
 
-            <section class="cta">
-                <div class="container cta-content">
-
-                    <div>
-                        <p class="section-label">
-                            // STAY AHEAD
-                        </p>
-
-                        <h2>
-                            Think. Check. Then Click.
-                        </h2>
-
-                        <p>
-                            Learn more about common phishing
-                            techniques and how to protect yourself.
-                        </p>
+                        <div class="email-body">
+                            <p><span class="marker" aria-hidden="true">2</span> Dear Customer, </p>
+                            <p><span class="marker" aria-hidden="true">3</span>
+                                Your account will be permanently closed in 24 hours
+                                unless you verify your details immediately.</p>
+                                <p><span class="marker" aria-hidden="true">4</span>
+                                    <span class="email-button">www.paypal.com/verify</span></p>
+                            <p><span class="marker" aria-hidden="true">5</span>
+                                Failure to comply result in loss of you're funds.</p>
+                        </div>
                     </div>
+                    
+                    <ol class="flag-explain reveal">
+                        <li><strong>Look-alike sender.</strong> "paypa1" uses the number '1' instead of the letter 'L'.</li>
+                        <li><strong>Generic Greeting.</strong> Can be a warning sign, especially combined with other suspicious details.</li>
+                        <li><strong>Urgent Threat.</strong> Deadlines are meant to make you panic.</li>
+                        <li><strong>Mismatch Link.</strong> The text says paypal.com, but the real destination is different.</li>
+                        <li><strong>Sloppy Writing.</strong> Grammar mistakes are common in scam messages.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+    
 
-                    <a href="resources.html" class="btn btn-primary">Learn How to Stay Safe →</a>
+        <section class="cta">
+            <video class="cta-video" autoplay muted loop playsinline poster="images/cta-poster.png" aria-hidden="true">
+                <source src="videos/cta-bg.mp4" type="video/mp4">
+            </video>
+            <div class="cta-overlay"></div>
+            <div class="container cta-content">
+
+                <div class="reveal">
+                    <p class="section-label">
+                        // STAY AHEAD \\
+                    </p>
+
+                    <h2>
+                        Think. Check. Then Click.
+                    </h2>
+
+                    <p>
+                        Learn more about common phishing
+                        techniques and how to protect yourself.
+                    </p>
                 </div>
 
-            </section>
+                <a href="resources.html" class="btn btn-primary">Learn How to Stay Safe →</a>
+            </div>
+
+        </section>
     </main>
 
     <footer class="site-footer">
