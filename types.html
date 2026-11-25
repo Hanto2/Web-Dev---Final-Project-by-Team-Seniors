@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+    name="description" content="Learn about the common types of phishing
+     and how to recognise each one.">
+    <title> Types of Phishing | PhishAware </title>
+    <link rel="icon" type="image/png" href="images/shield.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="types.css">
+
+</head>
+
+<body>
+<!-- =========================
+      HEADER / NAVIGATION BAR
+     ========================= -->
+    <header class="site-header">
+
+        <div class="container nav-container">
+
+            <a href="index.html" class="logo">PHISH<span>AWARE</span></a>
+
+            <nav class="main-nav" aria-label="Main Navigation">
+
+                <a href="index.html">Home</a>
+                <a href="types.html" class="active">Types of Phishing</a>
+                <a href="resources.html">Resources</a>
+                <a href="about.html">About</a>
+
+            </nav>
+        </div>
+    </header>
+
+<!-- =========================
+            MAIN CONTENT
+     ========================= -->
+    <main>
+        <!-- =========================
+                   INTRODUCTION
+             ========================= -->
+        <section class="page-intro">
+            <div class="container">
+                <p class="section-label">TYPES OF PHISHING</p>
+                <h1>Common types of phishing</h1>
+                <p class="lead">
+                    Phishing attacks can reach you by <span class="green">email, text message, phone call,
+                    or social media</span>. Each type works a little differently, but they
+                    all try to trick you into <span class="green">giving away information or money</span>.
+                    Below are six common types, with an example of each.
+                </p>
+
+                <h2 class="small-heading">On this page</h2>
+                <ol class="page-links">
+                    <li><a href="#email">Email phishing</a></li>
+                    <li><a href="#spear">Spear phishing</a></li>
+                    <li><a href="#whaling">Whaling</a></li>
+                    <li><a href="#smishing">Smishing</a></li>
+                    <li><a href="#vishing">Vishing</a></li>
+                    <li><a href="#social">Social media phishing</a></li>
+                </ol>
+                <p class="lead">
+                    After the six types there is a <a href="#comparison">comparison table</a>, and you can <a href="#job-form">try filling in a fake job application</a> at the end.
+                </p>
+            </div>
+        </section>
+
+        <!-- =========================
+                  EMAIL PHISHING
+             ========================= -->
+        <section class="type-section" id="email">
+            <div class="container type-grid">
+                <div>
+                    <h2>1. Email phishing</h2>
+                    <p>
+                        The most common type. Attackers send the <span class="green">same fake email to
+                        thousands of people</span>, pretending to be a bank, delivery company,
+                        or online service.
+                    </p>
+                    <h3>Warning signs</h3>
+                    <ul>
+                        <li>A general greeting like "Dear Customer".</li>
+                        <li>The sender's address does not match the company.</li>
+                        <li>Links or attachments you did not expect.</li>
+                    </ul>
+                    <h3>How to stay safe</h3>
+                    <p><span class="green">Do not click the link.</span> Open the company's app or website yourself and check your account there.</p>
+                </div>
+
+                <!-- ========================
+                           FAKE EMAIL
+                     ======================== -->
+                <div class="email">
+                    <p class="email-bar">Inbox</p>
+                    <div class="email-content">
+                        <h4 class="email-subject">Your payment was declined</h4>
+                        <div class="email-sender">
+                            <p><strong>Netflix Billing</strong> &lt;billing@netf1ix-account.com&gt;</p>
+                            <p class="email-time">9:12 AM</p>
+                        </div>
+                        <p>Dear Customer,</p>
+                        <p>We could not process your last payment. Please update your card within 48 hours to avoid losing access.</p>
+                        <p><span class="email-button red-button">Update payment</span></p>
+                        <p class="real-link">Real link: netf1ix-account.com/update-payment</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================
+                  SPEAR PHISHING
+             ========================= -->
+        <section class="type-section alt" id="spear">
+            <div class="container type-grid">
+                <div>
+                    <h2>2. Spear phishing</h2>
+                    <p>
+                        A message written for <span class="green">one person or a small group</span>. The attacker
+                        looks you up first, for example on social media, so the message
+                        can include your real name, school, or job.
+                    </p>
+                    <h3>Warning signs</h3>
+                    <ul>
+                        <li>It knows details about you, but the request is unusual.</li>
+                        <li>It comes from a new or personal address of someone you know.</li>
+                        <li>It asks you to act quickly.</li>
+                    </ul>
+                    <h3>How to stay safe</h3>
+                    <p><span class="green">Check with the person another way</span>, such as a phone call or in person.</p>
+                </div>
+
+                <!-- ========================
+                           FAKE EMAIL
+                     ======================== -->
+                <div class="email">
+                    <p class="email-bar">Inbox</p>
+                    <div class="email-content">
+                        <h4 class="email-subject">Web Dev I final project grades</h4>
+                        <div class="email-sender">
+                            <p><strong>Lecturer</strong> &lt;lecturer@gmail-edu.net&gt;</p>
+                            <p class="email-time">Yesterday</p>
+                        </div>
+                        <p>Hi Student,</p>
+                        <p>I have uploaded the final project grades for your group. Please sign in with your student account to check your score before Friday.</p>
+                        <p><span class="text-link-fake">student-portal-grades.site/login</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================
+                      WHALING
+             ========================= -->
+        <section class="type-section" id="whaling">
+            <div class="container type-grid">
+                <div>
+                    <h2>3. Whaling</h2>
+                    <p>
+                        Spear phishing aimed at <span class="green">important people in a company</span>, such as
+                        managers or finance staff. Often the attacker pretends to be the
+                        boss and asks an employee to send money.
+                    </p>
+                    <h3>Warning signs</h3>
+                    <ul>
+                        <li>An urgent request to transfer money or buy gift cards.</li>
+                        <li>The sender says they are busy and cannot talk.</li>
+                        <li>It asks you to skip the normal approval steps.</li>
+                    </ul>
+                    <h3>How to stay safe</h3>
+                    <p><span class="green">Always confirm money requests</span> by phone or in person, even if they seem to come from your boss.</p>
+                </div>
+
+                <!-- ========================
+                           FAKE EMAIL
+                     ======================== -->
+                <div class="email">
+                    <p class="email-bar">Work Mail</p>
+                    <p class="email-warning">This email came from outside your organisation.</p>
+                    <div class="email-content">
+                        <h4 class="email-subject">Urgent and confidential <span class="tag-important">Important</span></h4>
+                        <div class="email-sender">
+                            <p><strong>CEO</strong> &lt;ceo.office@company-mail.co&gt;</p>
+                            <p class="email-time">4:47 PM</p>
+                        </div>
+                        <p>I need you to transfer $8,500 to a new supplier before 5 PM. I am in meetings all day, so please do not call.</p>
+                        <p>Keep this between us for now.</p>
+                        <p>Sent from my iPhone</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================
+                     SMISHING
+             ========================= -->
+        <section class="type-section alt" id="smishing">
+            <div class="container type-grid">
+                <div>
+                    <h2>4. Smishing</h2>
+                    <p>
+                        Phishing by <span class="green">text message</span>, including SMS, Telegram, and WhatsApp.
+                        Fake delivery messages and bank warnings are the most common.
+                    </p>
+                    <h3>Warning signs</h3>
+                    <ul>
+                        <li>An unknown phone number.</li>
+                        <li>A short or misspelled link.</li>
+                        <li>A small fee to "release" a parcel.</li>
+                    </ul>
+                    <h3>How to stay safe</h3>
+                    <p><span class="green">Do not tap links</span> in unexpected messages. Check your parcel or account in the official app.</p>
+                </div>
+
+                <!-- ========================
+                       FAKE TEXT MESSAGE
+                     ======================== -->
+                <div class="phone">
+                    <div class="phone-top">
+                        <p class="phone-name">+855 97 *** 2041</p>
+                        <p class="phone-small">Text Message &middot; Today 11:02</p>
+                    </div>
+                    <p class="bubble">
+                        [Cambodia Post] Your package is on hold because of an unpaid fee of $1.20.
+                        Pay now or it will be returned:
+                        <span class="bubble-link">bit.ly/kh-parcel22</span>
+                    </p>
+                    <p class="phone-input">Text message</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================
+                      VISHING
+             ========================= -->
+        <section class="type-section" id="vishing">
+            <div class="container type-grid">
+                <div>
+                    <h2>5. Vishing</h2>
+                    <p>
+                        Phishing by <span class="green">phone call</span>. The caller pretends to be from your bank,
+                        the police, or tech support and tries to scare you into acting fast.
+                    </p>
+                    <h3>Warning signs</h3>
+                    <ul>
+                        <li>They ask for your PIN, password, or a one-time code.</li>
+                        <li>They threaten fines, arrest, or a frozen account.</li>
+                        <li>They do not want you to hang up.</li>
+                    </ul>
+                    <h3>How to stay safe</h3>
+                    <p><span class="green">Hang up</span> and call the number on the back of your bank card.</p>
+                </div>
+
+                <!-- ========================
+                        FAKE PHONE CALL
+                     ======================== -->
+                <div class="phone">
+                    <div class="call-top">
+                        <p class="phone-small">Incoming call</p>
+                        <p class="call-name">Bank Security Team</p>
+                        <p class="phone-small">+855 23 *** 900</p>
+                    </div>
+                    <div class="call-transcript">
+                        <p><strong>Caller:</strong> Hello, this is the security team from your bank.</p>
+                        <p><strong>You:</strong> Okay?</p>
+                        <p><strong>Caller:</strong> We found a suspicious transfer from your account. To cancel it, please read me the 6-digit code we just sent to your phone.</p>
+                    </div>
+                    <div class="call-buttons">
+                        <span class="call-decline">Decline</span>
+                        <span class="call-accept">Accept</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================
+               SOCIAL MEDIA PHISHING
+             ========================= -->
+        <section class="type-section alt" id="social">
+            <div class="container type-grid">
+                <div>
+                    <h2>6. Social media phishing</h2>
+                    <p>
+                        Scammers create <span class="green">fake support pages</span> or <span class="green">take over friends' accounts</span>.
+                        Then they send messages with links or offers that look helpful.
+                    </p>
+                    <h3>Warning signs</h3>
+                    <ul>
+                        <li>The account is new and not verified.</li>
+                        <li>A friend suddenly asks for money or a code.</li>
+                        <li>A free prize that needs your login.</li>
+                    </ul>
+                    <h3>How to stay safe</h3>
+                    <p>Only contact support through the <span class="green">official website</span>. If a friend asks for money, call them first.</p>
+                </div>
+
+                <!-- ========================
+                   FAKE SOCIAL MEDIA MESSAGE
+                     ======================== -->
+                <div class="chat">
+                    <div class="chat-top">
+                        <p class="chat-name">Facebook_Help_Center_Official</p>
+                        <p class="chat-small">Not verified &middot; Joined 3 days ago</p>
+                    </div>
+                    <div class="chat-content">
+                        <p class="bubble">Your page has been reported for copyright violation and will be disabled in 24 hours.</p>
+                        <p class="bubble">If you think this is a mistake, submit an appeal here: <span class="text-link-fake">meta-appeal-center.help/form</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================
+                 COMPARISON TABLE
+             ========================= -->
+        <section class="type-section" id="comparison">
+            <div class="container">
+                <h2>Comparison table</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>How it reaches you</th>
+                                <th>Who it targets</th>
+                                <th>Common trick</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Email phishing</td><td>Email</td><td>Anyone</td><td>Payment failed, account locked</td></tr>
+                            <tr><td>Spear phishing</td><td>Email</td><td>One person</td><td>Uses your personal details</td></tr>
+                            <tr><td>Whaling</td><td>Email</td><td>Managers, finance staff</td><td>Urgent payment from "the boss"</td></tr>
+                            <tr><td>Smishing</td><td>Text message</td><td>Phone users</td><td>Parcel fee, bank warning</td></tr>
+                            <tr><td>Vishing</td><td>Phone call</td><td>Phone users</td><td>Fake bank or police call</td></tr>
+                            <tr><td>Social media</td><td>Messages, fake pages</td><td>Social media users</td><td>Fake support, free prizes</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================
+                 TRY IT: FAKE JOB
+             ========================= -->
+        <section class="form-section alt" id="job-form">
+            <div class="container">
+                <div class="type-grid try-intro">
+                    <div>
+                        <p class="section-label">TRY IT</p>
+                        <h2>Would you apply for this job?</h2>
+                        <p>
+                            Scammers also post <span class="green">fake job offers</span> on social media.
+                            The "job" is only a way to collect your personal details, a copy of your ID,
+                            and a "registration fee".
+                        </p>
+                        <p>
+                            Click <strong>Apply now</strong> on the post, fill in the application with
+                            <span class="green">made-up details</span>, and submit it to see what happens.
+                        </p>
+                        <p class="note">This practice form does not send or save anything.</p>
+                    </div>
+
+                    <!-- ========================
+                             FAKE JOB POST
+                         ======================== -->
+                    <div class="post">
+                        <div class="post-top">
+                            <span class="post-avatar">GS</span>
+                            <div>
+                                <p class="post-name">Golden Star Recruitment</p>
+                                <p class="post-small">Sponsored</p>
+                            </div>
+                        </div>
+                        <div class="post-content">
+                            <p><strong>HIRING NOW: Online Data Entry Assistant</strong></p>
+                            <p>Work from home using only your phone. Earn <strong>$50 per day</strong>. No experience needed. Only 10 places left!</p>
+                        </div>
+                        <div class="post-link">
+                            <div>
+                                <p class="preview-site">kh-jobs-online.work</p>
+                                <p class="preview-title">Apply in 5 minutes</p>
+                            </div>
+                            <a href="#job-application" class="email-button blue-button">Apply now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================
+                      FAKE JOB APPLICATION
+                     ======================== -->
+                <div class="fake-page job-page" id="job-application">
+                    <div class="browser-bar">
+                        <p class="address"><span class="not-secure">Not secure</span> kh-jobs-online.work/apply</p>
+                    </div>
+
+                    <div class="job-banner">
+                        <p class="job-company">Golden Star Recruitment</p>
+                        <p class="job-title">Online Data Entry Assistant</p>
+                        <p class="job-pay">$50 per day &middot; Work from home &middot; Start tomorrow</p>
+                    </div>
+
+                    <form action="#job-gotcha" method="get">
+
+                        <fieldset>
+                            <legend>Personal details</legend>
+
+                            <label for="job-name">Full name</label>
+                            <input type="text" id="job-name" required>
+
+                            <div class="form-row">
+                                <div>
+                                    <label for="job-email">Email</label>
+                                    <input type="email" id="job-email" required>
+                                </div>
+                                <div>
+                                    <label for="job-phone">Phone number</label>
+                                    <input type="tel" id="job-phone" placeholder="012 345 678" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div>
+                                    <label for="job-birthday">Date of birth</label>
+                                    <input type="date" id="job-birthday">
+                                </div>
+                                <div>
+                                    <label for="job-telegram">Telegram username</label>
+                                    <input type="text" id="job-telegram" placeholder="@username">
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>About the job</legend>
+
+                            <label for="job-position">Position</label>
+                            <select id="job-position" required>
+                                <option value="">Choose a position</option>
+                                <option>Online data entry</option>
+                                <option>Online shop assistant</option>
+                                <option>Customer service (chat)</option>
+                                <option>Social media "liker"</option>
+                            </select>
+
+                            <p class="form-question">Work type</p>
+                            <p class="checkbox-line"><input type="radio" id="job-full" name="worktype" required> <label for="job-full">Full-time</label></p>
+                            <p class="checkbox-line"><input type="radio" id="job-part" name="worktype"> <label for="job-part">Part-time</label></p>
+
+                            <div class="form-row">
+                                <div>
+                                    <label for="job-hours">Hours per day</label>
+                                    <input type="number" id="job-hours" min="1" max="12" value="4">
+                                </div>
+                                <div>
+                                    <label for="job-start">Start date</label>
+                                    <input type="date" id="job-start">
+                                </div>
+                            </div>
+
+                            <label for="job-experience">Years of experience (0 to 10)</label>
+                            <input type="range" id="job-experience" min="0" max="10" value="0">
+
+                            <label for="job-about">Tell us about yourself</label>
+                            <textarea id="job-about" rows="3"></textarea>
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>Verification</legend>
+
+                            <label for="job-id">Upload a photo of your ID card (front and back)</label>
+                            <input type="file" id="job-id" accept="image/*">
+
+                            <p class="checkbox-line"><input type="checkbox" id="job-fee" required> <label for="job-fee">I agree to pay the <strong>$20 registration and training fee</strong></label></p>
+                            <p class="checkbox-line"><input type="checkbox" id="job-private"> <label for="job-private">I will keep this job offer private</label></p>
+                        </fieldset>
+
+                        <button type="submit">Submit application</button>
+                        <button type="reset" class="button-secondary">Clear</button>
+                    </form>
+                </div>
+
+                <!-- ========================
+                             RESULT
+                     ======================== -->
+                <div class="result-box" id="job-gotcha">
+                    <h3>This was a job scam!</h3>
+                    <p>If this were real, the scammers would now have your name, phone number, date of birth, and a photo of your ID card. Then they would ask for the $20 "fee". These were the clues:</p>
+                    <ul>
+                        <li><strong>The pay is too good:</strong> $50 a day for easy work with no experience.</li>
+                        <li><strong>They asked for your ID card</strong> before any interview. Scammers can use it to open accounts in your name.</li>
+                        <li><strong>A real job never asks you to pay</strong> a registration or training fee.</li>
+                        <li><strong>They wanted your Telegram</strong> so they can keep talking to you away from public websites.</li>
+                        <li><strong>"Keep this offer private"</strong> stops you from asking friends or family for advice.</li>
+                        <li><strong>The website</strong> is marked "Not secure" and is not an official company site.</li>
+                    </ul>
+                    <p>Some fake job offers go even further and trick people into travelling abroad for work that does not exist. If an offer seems too good to be true, talk to someone you trust first.</p>
+                    <a href="#job-form">Back to the job post</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="copyright">
+            <p>© 2026 PhishAware. Educational project.</p>
+        </div>
+    </footer>
+</body>
+</html>
