@@ -348,42 +348,11 @@ h1, h2, h3, .logo, .section-label, .btn, .text-link {
     color: #ffffff;
 }
 
-/* 4. Footer: Project name, page links, and copyright */
+/* 4. Footer: Copyright */
 
-/* Footer: Flexbox separates the project name from the repeated page links. */
+/* The copyright text is centered to match the other pages. */
 .site-footer {
     background-color: #030705;
-}
-
-.footer-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 30px;
-    padding: 40px 0;
-}
-
-.footer-content p {
-    margin: 10px 0 0;
-    color: #8da496;
-    font-size: 13px;
-}
-
-.footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-
-.footer-links a {
-    color: #8da496;
-    text-decoration: none;
-    font-size: 13px;
-}
-
-.footer-links a:hover {
-    color: #00e66a;
-    text-decoration: underline;
 }
 
 .copyright {
@@ -393,9 +362,9 @@ h1, h2, h3, .logo, .section-label, .btn, .text-link {
 }
 
 .copyright p {
+    font-family: 'JetBrains Mono', monospace;
     margin: 0;
-    color: #8da496;
-    font-size: 13px;
+    color: #53685a;
 }
 
 /* 5. Responsive layout: Layout changes for tablets and phones*/
@@ -437,11 +406,6 @@ h1, h2, h3, .logo, .section-label, .btn, .text-link {
 
     .main-nav a {
         font-size: 13px;
-    }
-
-    .footer-content {
-        flex-direction: column;
-        align-items: flex-start;
     }
 
     .about-intro,
