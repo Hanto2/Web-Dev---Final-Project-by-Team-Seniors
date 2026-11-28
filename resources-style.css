@@ -96,7 +96,6 @@
 }
 
 .resources-hero-content {
-    border-left: 2px solid var(--primary);
     padding-left: 2rem;
 }
 
@@ -159,7 +158,6 @@
     padding: 1.5rem;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-left: 3px solid var(--primary);
     border-radius: 8px;
     transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
@@ -262,12 +260,10 @@
 
 .toolkit-note {
     margin-top: 2.25rem;
-    border-left: 3px solid var(--warning);
 }
 
 .recovery-warning {
     margin-top: 1.75rem;
-    border-left: 3px solid var(--danger);
 }
 
 .toolkit-note strong,
@@ -290,7 +286,6 @@
     background: var(--surface);
     background-image: linear-gradient(rgba(255, 212, 59, 0.03), rgba(255, 212, 59, 0.03));
     border: 1px solid var(--border);
-    border-left: 3px solid var(--warning);
     border-radius: 8px;
 }
 
@@ -354,7 +349,6 @@
 }
 
 .briefing-list li+li {
-    border-left: 1px solid var(--border);
     padding-left: 1.25rem;
 }
 
@@ -405,12 +399,10 @@
 
 .dispatch-card.card-urgent {
     grid-column: 1 / -1;
-    border-left: 3px solid var(--primary);
 }
 
 .dispatch-card.card-urgent:hover {
     border-color: rgba(0, 230, 106, 0.45);
-    border-left-color: var(--primary);
 }
 
 .urgent-card-body {
@@ -432,7 +424,6 @@
 
 .urgent-card-hotlines {
     gap: 0.6rem;
-    border-left: 1px solid var(--border);
     padding-left: 2rem;
 }
 
@@ -682,7 +673,6 @@
     gap: 1.75rem;
     margin: 0;
     padding: 0 0 0 1.5rem;
-    border-left: 1px solid var(--border);
     list-style: none;
     counter-reset: recovery-step;
 }
@@ -1055,7 +1045,6 @@
     padding: 1.25rem 1.35rem;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-left: 3px solid var(--warning);
     border-radius: 8px;
 }
 
@@ -1382,7 +1371,6 @@
 
     .briefing-list li+li,
     .urgent-card-hotlines {
-        border-left: none;
         padding-left: 0;
         border-top: 1px solid var(--border);
         padding-top: 0.9rem;
@@ -1410,7 +1398,6 @@
     }
 
     .resources-hero-content {
-        border-left: none;
         padding-left: 0;
         border-top: 2px solid var(--primary);
         padding-top: 1.25rem;
