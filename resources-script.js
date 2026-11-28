@@ -1,104 +1,81 @@
-const STORAGE_KEY = 'phishaware_flagged_reports';
-const form = document.querySelector('.submission-form');
-const feed = document.getElementById('flagged-feed');
-const feedList = document.getElementById('flagged-list');
-const countBadge = document.getElementById('flagged-count');
-
-const el = (tag, className, text = '') => {
-    const node = document.createElement(tag);
-    node.className = className;
-    if (text) node.textContent = text;
+const KEY = 'phishaware_flagged_reports';
+const $ = (s) => document.querySelector(s);
+const el = (tag, className, ...children) => {
+    const node = Object.assign(document.createElement(tag), { className });
+    node.append(...children.filter(Boolean));
     return node;
 };
 
-// 1. Community Threat Feed Report
-let reports = [];
-try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if (Array.isArray(saved)) reports = saved;
-} catch { }
+// Toast notification
+const toast = document.body.appendChild(el('div', 'copy-toast'));
+toast.setAttribute('role', 'status');
+toast.setAttribute('aria-live', 'polite');
+let toastTimer;
 
-function render() {
-    if (!feed || !feedList || !countBadge) return;
-    feedList.replaceChildren();
+const showToast = (msg) => {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+};
 
-    reports.slice().reverse().forEach(({ category, target, details }) => {
-        const li = el('li', 'flagged-item');
-        const top = el('div', 'flagged-item-top');
-        top.append(el('span', 'flagged-badge', category || 'Threat'));
-        li.append(top);
-        if (target) li.append(el('p', 'flagged-target', target));
-        if (details) li.append(el('p', 'flagged-details', details));
-        feedList.append(li);
-    });
+// Community Threat Feed
+const form = $('.submission-form');
+const feed = $('#flagged-feed');
+let reports = JSON.parse(localStorage.getItem(KEY)) || [];
 
-    feed.hidden = reports.length === 0;
-    countBadge.textContent = `${reports.length} logged`;
-}
+const render = () => {
+    feed.hidden = !reports.length;
+    $('#flagged-count').textContent = `${reports.length} logged`;
+    $('#flagged-list').replaceChildren(...reports.map(({ category, target, details }) =>
+        el('li', 'flagged-item',
+            el('div', 'flagged-item-top', el('span', 'flagged-badge', category)),
+            target && el('p', 'flagged-target', target),
+            el('p', 'flagged-details', details)
+        )
+    ));
+};
 
-function saveAndRender() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(reports)); } catch { }
-    render();
-}
-
-form?.addEventListener('submit', (e) => {
+form.addEventListener('submit', (e) => {
     e.preventDefault();
     const details = form['submission-details'].value.trim();
     if (!details) return form['submission-details'].focus();
 
-    const checked = form.querySelector('input[name="submission-category"]:checked');
-    reports.push({
-        category: checked ? checked.parentElement.textContent.trim() : 'Phishing Link',
+    reports.unshift({
+        category: form.querySelector('input:checked')?.parentElement.textContent.trim() || '',
         target: form['submission-target'].value.trim(),
         details
     });
-
-    saveAndRender();
+    localStorage.setItem(KEY, JSON.stringify(reports));
+    render();
     form.reset();
-    feed?.scrollIntoView({ block: 'nearest' });
+    feed.scrollIntoView({ block: 'nearest' });
+    showToast('Threat logged to session feed');
 });
 
-document.getElementById('btn-clear-feed')?.addEventListener('click', () => {
+$('#btn-clear-feed').addEventListener('click', () => {
     reports = [];
-    try { localStorage.removeItem(STORAGE_KEY); } catch { }
+    localStorage.removeItem(KEY);
     render();
+    showToast('Session feed cleared');
 });
 
 render();
 
-// 2. Click-to-Copy Phone Numbers
-async function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-        try { await navigator.clipboard.writeText(text); return true; } catch { }
-    }
-    const input = document.createElement('input');
-    input.value = text;
-    input.readOnly = true;
-    input.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
-    document.body.append(input);
-    input.select();
-    let ok = false;
-    try { ok = document.execCommand('copy'); } catch { }
-    input.remove();
-    return ok;
-}
+// Click-to-Copy Phone Numbers
+$('#directory').addEventListener('click', async (e) => {
+    const link = e.target.closest('a[href^="tel:"]');
+    if (!link) return;
+    e.preventDefault();
 
-document.querySelectorAll('#directory a[href^="tel:"]').forEach((link) => {
-    const label = link.querySelector('.hotline-num') || link;
-    const orig = label.textContent.trim();
-    let timer;
-
-    link.addEventListener('click', async (e) => {
-        e.preventDefault();
-        const phone = link.dataset.phone || orig;
-        if (!(await copyText(phone))) return;
-
+    const phone = link.dataset.phone || (link.querySelector('.hotline-num') || link).textContent.trim();
+    try {
+        await navigator.clipboard.writeText(phone);
         link.classList.add('copied');
-        label.textContent = '✓ Copied!';
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-            label.textContent = orig;
-            link.classList.remove('copied');
-        }, 1500);
-    });
+        showToast('Copied!');
+        clearTimeout(link._t);
+        link._t = setTimeout(() => link.classList.remove('copied'), 1000);
+    } catch {
+        location.href = link.href;
+    }
 });
