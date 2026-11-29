@@ -1,7 +1,3 @@
-html {
-    scroll-behavior: auto;
-}
-
 h1, h2, h3 {
     font-family: 'JetBrains Mono', monospace;
 }
@@ -60,15 +56,6 @@ a:focus-visible {
 .nav-container {
     min-height: 0;
     padding: 20px 0;
-}
-
-.logo {
-    letter-spacing: normal;
-    white-space: normal;
-}
-
-.logo span {
-    text-shadow: none;
 }
 
 .main-nav a {
@@ -327,9 +314,8 @@ a:focus-visible {
     color: #ffffff;
 }
 
-/* 4. Footer: The shared copyright styles come from style.css. */
 
-/* 5. Responsive layout: Layout changes for tablets and phones*/
+/* 4. Responsive layout: Layout changes for tablets and phones*/
 
 /* Tablet: stack the text columns and show two team cards per row. */
 @media screen and (max-width: 900px) {
