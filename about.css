@@ -1,36 +1,27 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
-
-* {
-    box-sizing: border-box;
+html {
+    scroll-behavior: auto;
 }
 
-body {
-    margin: 0;
-    background-color: #07100b;
-    color: #eaf5ed;
-    font-family: 'Inter', sans-serif;
-    line-height: 1.6;
-}
-
-h1, h2, h3, .logo, .section-label, .btn, .text-link {
+h1, h2, h3 {
     font-family: 'JetBrains Mono', monospace;
 }
 
-/* The container centers each section and leaves some space along both sides. */
-.container {
-    width: 90%;
-    max-width: 1150px;
-    margin: 0 auto;
+a {
+    transition: none;
+}
+
+/* Keep the browser's normal keyboard focus indicator. */
+a:focus-visible {
+    outline: auto;
+    outline-offset: 0;
+    border-radius: 0;
 }
 
 /*1. Reuable style: Labels, buttons, and text links  */
 
 /* These labels, buttons, and text links are reused in the main sections. */
 .section-label {
-    margin: 0 0 12px;
-    color: #00e66a;
-    font-size: 12px;
-    font-weight: 600;
+    letter-spacing: normal;
 }
 
 .btn {
@@ -40,9 +31,8 @@ h1, h2, h3, .logo, .section-label, .btn, .text-link {
     background-color: #00e66a;
     color: #07100b;
     text-align: center;
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 600;
+    border-radius: 0;
+    transition: none;
 }
 
 .btn:hover {
@@ -51,66 +41,53 @@ h1, h2, h3, .logo, .section-label, .btn, .text-link {
 
 .text-link {
     display: block;
-    margin-top: 10px;
-    padding: 12px 0;
-    color: #00e66a;
-    text-decoration: none;
-    font-size: 13px;
 }
 
 .text-link:hover {
     text-decoration: underline;
+    text-shadow: none;
 }
 
 /* 2. Header and Navigation: Logo and main page links*/
 
-/* Header: Flexbox puts the logo and menu on one row with space between them. */
+/* The shared Flexbox layout is kept, but the About header scrolls with the page. */
 .site-header {
+    position: static;
     background-color: #07100b;
-    border-bottom: 1px solid #20382a;
+    backdrop-filter: none;
 }
 
 .nav-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 30px;
+    min-height: 0;
     padding: 20px 0;
 }
 
 .logo {
-    color: #ffffff;
-    text-decoration: none;
-    font-size: 22px;
-    font-weight: 700;
+    letter-spacing: normal;
+    white-space: normal;
 }
 
 .logo span {
-    color: #00e66a;
-}
-
-/* Navigation links sit in a row. The active class highlights the current page. */
-.main-nav {
-    display: flex;
-    align-items: center;
-    gap: 25px;
+    text-shadow: none;
 }
 
 .main-nav a {
-    color: #8da496;
-    text-decoration: none;
-    font-size: 14px;
+    font-weight: 400;
     padding: 5px 0;
+    transition: none;
 }
 
 .main-nav a.active {
-    color: #00e66a;
     border-bottom: 2px solid #00e66a;
 }
 
 .main-nav a:hover {
-    color: #00e66a;
     text-decoration: underline;
+}
+
+/* A normal border replaces the shared animated underline on this page. */
+.main-nav a::after {
+    display: none;
 }
 
 /* 3. Main content: Introduction, mission, team, guidelines, services, and contact */
@@ -173,6 +150,7 @@ h1, h2, h3, .logo, .section-label, .btn, .text-link {
 .about-section {
     padding: 70px 0;
     border-bottom: 1px solid #20382a;
+    scroll-margin-top: 0;
 }
 
 .about-section h2,
@@ -316,6 +294,7 @@ h1, h2, h3, .logo, .section-label, .btn, .text-link {
     padding: 60px 0;
     background-color: #0d1912;
     text-align: center;
+    scroll-margin-top: 0;
 }
 
 .about-contact-text {
@@ -348,38 +327,14 @@ h1, h2, h3, .logo, .section-label, .btn, .text-link {
     color: #ffffff;
 }
 
-/* 4. Footer: Copyright */
-
-/* The copyright text is centered to match the other pages. */
-.site-footer {
-    background-color: #030705;
-}
-
-.copyright {
-    padding: 18px;
-    border-top: 1px solid #20382a;
-    text-align: center;
-}
-
-.copyright p {
-    font-family: 'JetBrains Mono', monospace;
-    margin: 0;
-    color: #53685a;
-}
+/* 4. Footer: The shared copyright styles come from style.css. */
 
 /* 5. Responsive layout: Layout changes for tablets and phones*/
 
-/* Tablet: stack the text columns, wrap the menu, and show two team cards per row. */
+/* Tablet: stack the text columns and show two team cards per row. */
 @media screen and (max-width: 900px) {
     .nav-container {
-        flex-direction: column;
         gap: 20px;
-    }
-
-    .main-nav {
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 15px 20px;
     }
 
     .about-intro-grid,
@@ -396,18 +351,6 @@ h1, h2, h3, .logo, .section-label, .btn, .text-link {
 
 /* Phone: use smaller headings and one column for the cards. */
 @media screen and (max-width: 600px) {
-    .container {
-        width: 92%;
-    }
-
-    .main-nav {
-        gap: 10px 15px;
-    }
-
-    .main-nav a {
-        font-size: 13px;
-    }
-
     .about-intro,
     .about-section,
     .about-next {
