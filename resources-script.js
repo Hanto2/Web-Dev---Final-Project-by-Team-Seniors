@@ -1,81 +1,58 @@
-const KEY = 'phishaware_flagged_reports';
-const $ = (s) => document.querySelector(s);
-const el = (tag, className, ...children) => {
-    const node = Object.assign(document.createElement(tag), { className });
-    node.append(...children.filter(Boolean));
-    return node;
-};
+// URL Threat Inspector: switch active tab and panel
+const tabs = document.querySelectorAll(".lab-tab");
+const panels = document.querySelectorAll(".lab-panel");
 
-// Toast notification
-const toast = document.body.appendChild(el('div', 'copy-toast'));
-toast.setAttribute('role', 'status');
-toast.setAttribute('aria-live', 'polite');
-let toastTimer;
+for (let i = 0; i < tabs.length; i++) {
+    tabs[i].addEventListener("click", function () {
+        document.querySelector(".lab-tab.active").classList.remove("active");
+        document.querySelector(".lab-panel.active").classList.remove("active");
 
-const showToast = (msg) => {
-    toast.textContent = msg;
-    toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
-};
-
-// Community Threat Feed
-const form = $('.submission-form');
-const feed = $('#flagged-feed');
-let reports = JSON.parse(localStorage.getItem(KEY)) || [];
-
-const render = () => {
-    feed.hidden = !reports.length;
-    $('#flagged-count').textContent = `${reports.length} logged`;
-    $('#flagged-list').replaceChildren(...reports.map(({ category, target, details }) =>
-        el('li', 'flagged-item',
-            el('div', 'flagged-item-top', el('span', 'flagged-badge', category)),
-            target && el('p', 'flagged-target', target),
-            el('p', 'flagged-details', details)
-        )
-    ));
-};
-
-form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const details = form['submission-details'].value.trim();
-    if (!details) return form['submission-details'].focus();
-
-    reports.unshift({
-        category: form.querySelector('input:checked')?.parentElement.textContent.trim() || '',
-        target: form['submission-target'].value.trim(),
-        details
+        tabs[i].classList.add("active");
+        panels[i].classList.add("active");
     });
-    localStorage.setItem(KEY, JSON.stringify(reports));
-    render();
-    form.reset();
-    feed.scrollIntoView({ block: 'nearest' });
-    showToast('Threat logged to session feed');
-});
+}
 
-$('#btn-clear-feed').addEventListener('click', () => {
-    reports = [];
-    localStorage.removeItem(KEY);
-    render();
-    showToast('Session feed cleared');
-});
+// Click-to-copy phone numbers in the reporting directory
+const phoneLinks = document.querySelectorAll(".hotline-tile, .dispatch-phone");
 
-render();
+for (const link of phoneLinks) {
+    const box = link.querySelector(".hotline-num") || link;
+    const number = box.textContent.trim();
 
-// Click-to-Copy Phone Numbers
-$('#directory').addEventListener('click', async (e) => {
-    const link = e.target.closest('a[href^="tel:"]');
-    if (!link) return;
-    e.preventDefault();
+    link.addEventListener("click", function (event) {
+        event.preventDefault();
+        navigator.clipboard.writeText(number);
+        box.textContent = "Copied!";
+        setTimeout(function () { box.textContent = number; }, 1500);
+    });
+}
 
-    const phone = link.dataset.phone || (link.querySelector('.hotline-num') || link).textContent.trim();
-    try {
-        await navigator.clipboard.writeText(phone);
-        link.classList.add('copied');
-        showToast('Copied!');
-        clearTimeout(link._t);
-        link._t = setTimeout(() => link.classList.remove('copied'), 1000);
-    } catch {
-        location.href = link.href;
-    }
+// Community Report Form: log reports in the page (resets on refresh)
+const reportForm = document.getElementById("report-form");
+const flaggedList = document.getElementById("flagged-list");
+
+reportForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const category = document.querySelector('input[name="category"]:checked').value;
+    const target = document.getElementById("target-input").value.trim();
+    const details = document.getElementById("details-input").value.trim();
+
+    if (details === "") return;
+
+    const item = document.createElement("li");
+    item.className = "flagged-item";
+    item.innerHTML =
+        '<span class="flagged-badge"></span>' +
+        '<p class="flagged-target"></p>' +
+        '<p class="flagged-details"></p>';
+
+    item.querySelector(".flagged-badge").textContent = category;
+    item.querySelector(".flagged-target").textContent = target;
+    item.querySelector(".flagged-details").textContent = details;
+
+    flaggedList.prepend(item);
+    document.getElementById("flagged-count").textContent = flaggedList.children.length + " logged";
+    document.getElementById("flagged-feed").classList.remove("hidden");
+    reportForm.reset();
 });
