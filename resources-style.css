@@ -1,7 +1,3 @@
-.hidden {
-    display: none;
-}
-
 .resources-hero {
     padding: 5.5rem 0 4.5rem;
     background-color: var(--background);
@@ -517,8 +513,8 @@
 }
 
 .lab-window,
-.submission-console,
-.flagged-feed {
+.submission-console {
+    position: relative;
     background-color: var(--background);
     border: 1px solid var(--border);
     border-radius: 8px;
@@ -526,8 +522,7 @@
 }
 
 .lab-topbar,
-.console-topbar,
-.flagged-feed-header {
+.console-topbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -562,15 +557,24 @@
 
 .window-title,
 .flagged-feed-title {
-    color: var(--muted);
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.08em;
 }
 
+.window-title {
+    color: var(--muted);
+}
+
 .flagged-feed-title {
     color: var(--primary);
+}
+
+.lab-radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
 }
 
 .lab-tabs {
@@ -582,39 +586,47 @@
 
 .lab-tab {
     padding: 0.75rem 0.5rem;
-    background-color: transparent;
-    border: none;
     border-bottom: 2px solid transparent;
     color: var(--muted);
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
+    font-size: 0.76rem;
     font-weight: 600;
+    text-align: center;
     cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 .lab-tab:hover {
-    background-color: rgba(0, 230, 106, 0.05);
     color: var(--white);
-}
-
-.lab-tab.active {
-    background-color: rgba(0, 230, 106, 0.1);
-    border-bottom-color: var(--primary);
-    color: var(--primary);
-}
-
-.lab-panels {
-    padding: 1.25rem;
+    background-color: rgba(255, 255, 255, 0.03);
 }
 
 .lab-panel {
     display: none;
     flex-direction: column;
     gap: 0.9rem;
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--border);
 }
 
-.lab-panel.active {
+#case-subdomain:checked~.lab-tabs label[for="case-subdomain"],
+#case-typo:checked~.lab-tabs label[for="case-typo"],
+#case-shortener:checked~.lab-tabs label[for="case-shortener"] {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    background-color: var(--background);
+}
+
+#case-subdomain:focus-visible~.lab-tabs label[for="case-subdomain"],
+#case-typo:focus-visible~.lab-tabs label[for="case-typo"],
+#case-shortener:focus-visible~.lab-tabs label[for="case-shortener"] {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+}
+
+#case-subdomain:checked~.lab-panels .panel-subdomain,
+#case-typo:checked~.lab-panels .panel-typo,
+#case-shortener:checked~.lab-panels .panel-shortener {
     display: flex;
 }
 
@@ -847,66 +859,25 @@
     flex-wrap: wrap;
 }
 
-.form-actions button {
+.form-actions .btn-primary {
+    border: none;
+    background: var(--white);
     cursor: pointer;
 }
 
-.form-actions .btn-primary {
-    border: none;
-}
-
-.flagged-feed {
+.report-confirm {
     margin-top: 1.5rem;
+    padding: 1.25rem;
     background-color: var(--surface);
+    border: 1px solid var(--muted);
+    border-radius: 8px;
 }
 
-.flagged-count {
-    padding: 0.2rem 0.55rem;
-    background-color: var(--background);
-    border: 1px solid var(--border);
-    border-radius: 4px;
+.report-confirm p {
+    margin: 0.6rem 0 0;
     color: var(--muted);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-}
-
-.flagged-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.flagged-item {
-    padding: 1rem 1.25rem;
-    border-bottom: 1px solid var(--border);
-}
-
-.flagged-badge {
-    display: inline-block;
-    margin-bottom: 0.4rem;
-    padding: 0.15rem 0.5rem;
-    background-color: rgba(255, 87, 87, 0.12);
-    border: 1px solid var(--danger);
-    border-radius: 4px;
-    color: var(--danger);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    font-weight: 700;
-}
-
-.flagged-target {
-    margin: 0 0 0.3rem;
-    color: var(--white);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.88rem;
-    font-weight: 600;
-    word-break: break-all;
-}
-
-.flagged-details {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.88rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
 }
 
 @media screen and (max-width: 900px) {
@@ -973,5 +944,10 @@
 
     .form-actions {
         flex-direction: column;
+    }
+
+    .lab-tab {
+        padding: 0.65rem 0.35rem;
+        font-size: 0.7rem;
     }
 }
